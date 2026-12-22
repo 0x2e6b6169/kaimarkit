@@ -21,6 +21,23 @@ ergänzt, umbenennt oder streicht, ändert beide zugleich. Ausgenommen ist der A
 [Was das Abbild fest setzt](#was-das-abbild-fest-setzt): Diese Variablen stehen im
 Dockerfile und nicht in der Umgebungsdatei.
 
+## Compose-Dateien
+
+| Variable | Standard | Wirkung |
+| --- | --- | --- |
+| `COMPOSE_FILE` | nur `docker-compose.yml` | Die Dateien, die `docker compose` ohne `-f` zusammensetzt. Steht in `docker/.env.example` auskommentiert. |
+| `COMPOSE_PATH_SEPARATOR` | `:` unter Linux | Das Trennzeichen in `COMPOSE_FILE`. |
+
+Mit gesetztem `COMPOSE_FILE` genügt im Verzeichnis `docker/` ein kurzer Aufruf:
+
+```bash
+cd docker && docker compose up -d
+```
+
+Fehlt die Variable, startet derselbe Aufruf den Dienst ohne Traefik und ohne
+Anmeldung. Die `make`-Ziele nennen ihre Dateien selbst mit `-f` und beachten
+`COMPOSE_FILE` nicht.
+
 ## Quellen und Build
 
 | Variable | Standard | Wirkung |
