@@ -77,3 +77,7 @@ services:
 
     # Jeder Worker haelt eigene Docling-Modelle im Speicher.
     mem_limit: ${KAIMARKIT_MEM_LIMIT}
+
+    # Kein Prozess im Container bekommt ueber setuid-Programme mehr Rechte.
+    security_opt:
+      - no-new-privileges:true
